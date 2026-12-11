@@ -14,7 +14,7 @@ func Draw(ball ball.Ball, player player.Player, enemy enemy.Enemy) {
 	rl.DrawRectangle(0, 0, config.Boundary, config.ScreenHeight, rl.Gray)
 	rl.DrawRectangle(config.ScreenWidth-config.Boundary, 0, config.Boundary, config.ScreenHeight, rl.Gray)
 	rl.DrawCircle(ball.Centerx, ball.Centery, ball.Radius, rl.Gray)
-	rl.DrawRectangle(player.Centerx, player.Centery, 4*config.Boundary, config.Boundary, rl.Gray)
-	rl.DrawRectangle(enemy.Centerx, enemy.Centery, 4*config.Boundary, config.Boundary, rl.Gray)
+	rl.DrawRectangle(player.Centerx, player.Centery, config.PlayerSize, config.Boundary, rl.Gray)
+	rl.DrawRectangle(enemy.Centerx, enemy.Centery, config.PlayerSize, config.Boundary, rl.Gray)
 
 }
