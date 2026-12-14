@@ -54,6 +54,7 @@ func update(p *player.Player, e *enemy.Enemy, b *ball.Ball) {
 	}
 	p.Update(input)
 
-	b.Update()
-	e.Update()
+	b.Update(p, e)
+	bx:=b.Centerx
+	e.Update(bx)
 }
