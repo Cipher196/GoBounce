@@ -11,3 +11,7 @@ func NewEnemy(x int32, y int32) Enemy {
 		Centery: y,
 	}
 }
+
+func (e *Enemy) Update() {
+
+}

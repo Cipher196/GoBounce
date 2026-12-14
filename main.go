@@ -6,9 +6,19 @@ import (
 	"GoBounce/internal/draw"
 	"GoBounce/internal/enemy"
 	"GoBounce/internal/player"
+	"math"
+	"math/rand"
 
 	rl "github.com/gen2brain/raylib-go/raylib"
 )
+
+func sign() float32 {
+	x := rand.Float32()
+	if x < 0.5 {
+		return -1
+	}
+	return 1
+}
 
 func main() {
 	rl.InitWindow(config.ScreenWidth, config.ScreenHeight, "Raylib Go Test")
@@ -16,7 +26,13 @@ func main() {
 
 	rl.SetTargetFPS(config.FPS)
 
-	ball := ball.NewBall(config.ScreenWidth/2, config.ScreenHeight/2, config.BallRadius)
+	vx := rand.Float32() * sign()
+	vy := float32(math.Sqrt(1-math.Pow(float64(vx), 2))) * sign()
+
+	vx *= config.BallVelocity
+	vy *= config.BallVelocity
+
+	ball := ball.NewBall(config.ScreenWidth/2, config.ScreenHeight/2, config.BallRadius, vx, vy)
 	player := player.NewPlayer(config.ScreenWidth/2, config.ScreenHeight-config.Boundary)
 	enemy := enemy.NewEnemy(config.ScreenWidth/2, 0)
 
@@ -37,4 +53,7 @@ func update(p *player.Player, e *enemy.Enemy, b *ball.Ball) {
 		input = 1
 	}
 	p.Update(input)
+
+	b.Update()
+	e.Update()
 }
