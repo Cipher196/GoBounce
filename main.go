@@ -32,7 +32,7 @@ func main() {
 	vx *= config.BallVelocity
 	vy *= config.BallVelocity
 
-	ball := ball.NewBall(config.ScreenWidth/2, config.ScreenHeight/2, config.BallRadius, vx, vy)
+	ball := ball.NewBall(float32(config.ScreenWidth/2), float32(config.ScreenHeight/2), config.BallRadius, vx, vy)
 	player := player.NewPlayer(config.ScreenWidth/2, config.ScreenHeight-config.Boundary)
 	enemy := enemy.NewEnemy(config.ScreenWidth/2, 0)
 
