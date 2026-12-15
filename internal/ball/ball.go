@@ -42,11 +42,13 @@ func (b *Ball) Update(p *player.Player, e *enemy.Enemy) {
 		b.Radius,
 		rl.Rectangle{X: float32(p.Centerx), Y: float32(p.Centery), Width: float32(config.PlayerSize), Height: float32(config.Boundary)}) {
 		b.Velocityy *= -1
+		b.Centery -= 1
 	}
 
 	if rl.CheckCollisionCircleRec(rl.Vector2{X: b.Centerx, Y: b.Centery},
 		b.Radius,
 		rl.Rectangle{X: float32(e.Centerx), Y: float32(e.Centery), Width: float32(config.PlayerSize), Height: float32(config.Boundary)}) {
 		b.Velocityy *= -1
+		b.Centery += 1
 	}
 }
